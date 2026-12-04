@@ -1,89 +1,222 @@
-- [HTML Practical Assignment](#html-practical-assignment)
-    - [Note](#note)
-    - [Location](#location)
-      - [Assignment 1](#assignment-1)
-      - [Assignment 2](#assignment-2)
-      - [Assignment 3](#assignment-3)
-      - [Assignment 4](#assignment-4)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attestation & Apostille Admin Portal</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5c677d;
+      --accent: #0f4c81;
+      --border: #dce2ec;
+    }
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    h1 { margin: 0 0 16px; font-size: 22px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; color: var(--muted); }
+    input, select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button { background: var(--accent); color: #fff; border: none; padding: 9px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    button.secondary { background: #4a5568; }
+    .preview-box { border: 1px dashed #94a3b8; border-radius: 8px; padding: 16px; background: #fafbfd; }
+    .preview-title { font-weight: bold; font-size: 16px; color: var(--accent); margin-bottom: 10px; }
+    .kv { margin-bottom: 6px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+    th { background: #f8fafc; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    @media print { .no-print { display: none; } body { background: #fff; padding: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Apostille & Attestation Admin Portal</h1>
 
-# HTML Practical Assignment
+  <div class="grid">
+    <form id="entryForm" class="card no-print">
+      <div class="row">
+        <div class="field">
+          <label for="appId">Application / Case ID</label>
+          <input id="appId" value="562537" required />
+        </div>
+        <div class="field">
+          <label for="serviceType">Service Type</label>
+          <select id="serviceType">
+            <option>Apostille</option>
+            <option>General Attestation</option>
+          </select>
+        </div>
+      </div>
 
-Made by Heet Vakharia iMScIT,Div-b, Roll No:114
+      <div class="row">
+        <div class="field">
+          <label for="applicantName">Applicant Name</label>
+          <input id="applicantName" placeholder="Full Name" required />
+        </div>
+        <div class="field">
+          <label for="destination">Destination Country</label>
+          <input id="destination" placeholder="e.g., Italy, Spain, UAE" required />
+        </div>
+      </div>
 
-### Note
+      <div class="row">
+        <div class="field">
+          <label for="docType">Document & Prior Clearance</label>
+          <input id="docType" placeholder="e.g., Degree (HEC), Nikahnama (NADRA)" required />
+        </div>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status">
+            <option>Pending Review</option>
+            <option>Approved for Booking</option>
+            <option>Fee Paid / In Process</option>
+            <option>Completed / Issued</option>
+          </select>
+        </div>
+      </div>
 
-- All HTML Files for question can found at [/vendors/HTML](/vendors/HTML/) Folder
-- Preview for all the questions can found at https://timmyurl.in/html-demo
-- Images used can be found at [/vendors/images](/vendors/images/) Folder
+      <div class="actions">
+        <button type="submit">Save to Ledger</button>
+        <button type="button" class="secondary" onclick="window.print()">Print Preview</button>
+      </div>
+    </form>
 
-### Location
+    <div class="card">
+      <div class="preview-box">
+        <div class="preview-title">Live Record Preview</div>
+        <div class="kv"><strong>Case ID:</strong> <span id="p_appId">562537</span></div>
+        <div class="kv"><strong>Service:</strong> <span id="p_serviceType">Apostille</span></div>
+        <div class="kv"><strong>Applicant:</strong> <span id="p_applicantName">-</span></div>
+        <div class="kv"><strong>Destination:</strong> <span id="p_destination">-</span></div>
+        <div class="kv"><strong>Document:</strong> <span id="p_docType">-</span></div>
+        <div class="kv"><strong>Status:</strong> <span id="p_status">Pending Review</span></div>
+      </div>
+    </div>
+  </div>
 
-#### Assignment 1
+  <div class="card">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <input id="searchInput" placeholder="Search by Case ID, name, country, or status..." style="max-width:340px;" />
+      <div class="actions" style="margin-top:0;">
+        <button type="button" onclick="exportCSV()">Export CSV</button>
+        <button type="button" class="secondary" onclick="clearAll()">Clear Ledger</button>
+      </div>
+    </div>
 
-| Question No | Question            | Location                                                                             |
-| ----------- | ------------------- | ------------------------------------------------------------------------------------ |
-| 1.          | Bio Data            | [/vendors/HTML/Q1-BioData.html](/vendors/HTML/Q1-BioData.html)                       |
-| 2.          | Two Images with HR  | [/vendors/HTML/Q2-2imgWithHr.html](/vendors/HTML/Q2-2imgWithHr.html)                 |
-| 3.          | Formatting Tags     | [/vendors/HTML/Q3-FormattingTags.html](/vendors/HTML/Q3-FormattingTags.html)         |
-| 4.          | Target Demo         | [/vendors/HTML/Q4-TargetDemo.html](/vendors/HTML/Q4-TargetDemo.html)                 |
-| 5.          | List Demo 1         | [/vendors/HTML/Q5-ListDemo1.html](/vendors/HTML/Q5-ListDemo1.html)                   |
-| 6.          | List Demo 2         | [/vendors/HTML/Q6-ListDemo1.html](/vendors/HTML/Q6-ListDemo2.html)                   |
-| 7.          | UL List Demo        | [/vendors/HTML/Q7-UlListDemo.html](/vendors/HTML/Q7-UlListDemo.html)                 |
-| 8.          | Order List Demo     | [/vendors/HTML/Q8-OrderListDemo.html](/vendors/HTML/Q8-OrderListDemo.html)           |
-| 9.          | List Demo 3         | [/vendors/HTML/Q9-ListDemo3.html](/vendors/HTML/Q9-ListDemo3.html)                   |
-| 10.         | 6 Paragraph         | [/vendors/HTML/Q10-Paragraph.html](/vendors/HTML/Q10-Paragraph.html)                 |
-| 11.         | Nested List         | [/vendors/HTML/Q11-NestedList.html](/vendors/HTML/Q11-NestedList.html)               |
-| 12.         | Scroll Demo         | [/vendors/HTML/Q12-Scroll.html](/vendors/HTML/Q12-Scroll.html)                       |
-| 13.         | Image Map           | [/vendors/HTML/Q13-ImageMap/](/vendors/HTML/Q13-ImageMap/)                           |
-| 14.         | Table Demo          | [/vendors/HTML/Q14-TableDemo.html](/vendors/HTML/Q14-TableDemo.html)                 |
-| 15.         | Table With Image BG | [/vendors/HTML/Q15-TableImageBG.html](/vendors/HTML/Q15-TableImageBG.html)           |
-| 16.         | Table with Image    | [/vendors/HTML/Q16-ImageTable.html](/vendors/HTML/Q16-ImageTable.html)               |
-| 17.         | Student Marks Table | [/vendors/HTML/Q17-TableStudentMarks.html](/vendors/HTML/Q17-TableStudentMarks.html) |
-| 18.         | Store Table         | [/vendors/HTML/Q18-TableStore.html](/vendors/HTML/Q18-TableStore.html)               |
-| 19.         | Nest List Demo      | [/vendors/HTML/Q19-NestedListDemo2.html](/vendors/HTML/Q19-NestedListDemo2.html)     |
+    <table>
+      <thead>
+        <tr>
+          <th>Case ID</th>
+          <th>Service</th>
+          <th>Applicant</th>
+          <th>Destination</th>
+          <th>Document</th>
+          <th>Status</th>
+          <th class="no-print">Action</th>
+        </tr>
+      </thead>
+      <tbody id="ledgerBody"></tbody>
+    </table>
+  </div>
 
-#### Assignment 2
+  <script>
+    const STORAGE_KEY = "mofa_admin_ledger_v1";
+    const fields = ["appId", "serviceType", "applicantName", "destination", "docType", "status"];
 
-| Question No | Question     | Location                                                                 |
-| ----------- | ------------ | ------------------------------------------------------------------------ |
-| 1.          | Form Demo 1  | [/vendors/HTML/Q1A2-FormDemo.html](/vendors/HTML/Q1A2-FormDemo.html)     |
-| 2.          | Form Demo 2  | [/vendors/HTML/Q2A2-FormDemo2.html](/vendors/HTML/Q2A2-FormDemo2.html)   |
-| 3.          | Form Demo 3  | [/vendors/HTML/Q3A2-FormDemo3.html](/vendors/HTML/Q3A2-FormDemo3.html)   |
-| 4.          | Styled Form  | [/vendors/HTML/Q4A2-StyledForm.html](/vendors/HTML/Q4A2-StyledForm.html) |
-| 5.          | Frame Demo 1 | [/vendors/HTML/Q5A2-FramesetDemo/](/vendors/HTML/Q5A2-FramesetDemo/)     |
-| 6.          | Frame Demo 2 | [/vendors/HTML/Q6A2-FramesetDemo/](/vendors/HTML/Q6A2-FramesetDemo/)     |
-| 7.          | Frame Demo 3 | [/vendors/HTML/Q7A2-FramesetDemo/](/vendors/HTML/Q7A2-FramesetDemo/)     |
-| 8.          | Frame Demo 4 | [/vendors/HTML/Q8A2-FramesetDemo/](/vendors/HTML/Q8A2-FramesetDemo/)     |
-| 9.          | Frame Demo 5 | [/vendors/HTML/Q9A2-FramesetDemo/](/vendors/HTML/Q9A2-FramesetDemo/)     |
-| 10.         | Frame Demo 6 | [/vendors/HTML/Q10A2-FramesetDemo/](/vendors/HTML/Q10A2-FramesetDemo/)   |
+    function getRecords() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    }
 
-#### Assignment 3
+    function saveRecords(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
 
-| Question No | Question       | Location                                                             |
-| ----------- | -------------- | -------------------------------------------------------------------- |
-| 1.          | CSS Demo       | [/vendors/HTML/Q1A3-CSSDemo.html](/vendors/HTML/Q1A3-CSSDemo.html)   |
-| 2.          | ID Demo        | [/vendors/HTML/Q2A3-IDDemo.html](/vendors/HTML/Q2A3-IDDemo.html)     |
-| 3.          | Internet       | [/vendors/HTML/Q3A3-Internet.html](/vendors/HTML/Q3A3-Internet.html) |
-| 4.          | Cases          | [/vendors/HTML/Q4A3-Cases/](/vendors/HTML/Q4A3-Cases/)               |
-| 5.          | Line Height    | [vendors/HTML/Q5A3-LineHeight/](vendors/HTML/Q5A3-LineHeight/)       |
-| 6.          | Image          | [/vendors/HTML/Q6A3-Image/](/vendors/HTML/Q6A3-Image/)               |
-| 7.          | List           | [/vendors/HTML/Q7A3-List/](/vendors/HTML/Q7A3-List/)                 |
-| 8.          | GLS University | [/vendors/HTML/Q8A3-GLSUni/](/vendors/HTML/Q8A3-GLSUni/)             |
-| 9.          | GLS Table      | [/vendors/HTML/Q9A3-GLSTable/](/vendors/HTML/Q9A3-GLSTable/)         |
-| 10.         | Phones         | [/vendors/HTML/Q10A3-Phones/](/vendors/HTML/Q10A3-Phones/)           |
-| 11.         | Car            | [/vendors/HTML/Q11A3-Car/](/vendors/HTML/Q11A3-Car/)                 |
+    function updatePreview() {
+      fields.forEach((id) => {
+        const val = document.getElementById(id).value.trim();
+        document.getElementById("p_" + id).textContent = val || "-";
+      });
+    }
 
-#### Assignment 4
+    function renderLedger() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const tbody = document.getElementById("ledgerBody");
+      const records = getRecords().filter((r) =>
+        Object.values(r).some((v) => String(v).toLowerCase().includes(q))
+      );
 
-| Question No | Question                         | Location                                                 |
-| ----------- | -------------------------------- | -------------------------------------------------------- |
-| 1.          | Div Width Animation              | [/vendors/HTML/Q1A3-CSSDemo.html](/vendors/HTML/Q1.html) |
-| 2.          | Square Scale                     | [/vendors/HTML/Q2.html](/vendors/HTML/Q2.html)           |
-| 3.          | Rectangle Color Change           | [/vendors/HTML/Q3.html](/vendors/HTML/Q3.html)           |
-| 4.          | Color Change with Scale          | [/vendors/HTML/Q4.html](/vendors/HTML/Q4.html)           |
-| 5.          | Rotate and Color Change on Hover | [/vendors/HTML/Q5.html](/vendors/HTML/Q5.html)           |
-| 6.          | Rotate and Color Change          | [/vendors/HTML/Q6.html](/vendors/HTML/Q6.html)           |
-| 7.          | Loading                          | [/vendors/HTML/Q7.html](/vendors/HTML/Q7.html)           |
-| 8.          | Wave Animation                   | [/vendors/HTML/Q8.html](/vendors/HTML/Q8.html)           |
-| 9.          | Counter                          | [/vendors/HTML/Q9.html](/vendors/HTML/Q9.html)           |
-| 10.         | Text Change                      | [/vendors/HTML/Q10.html](/vendors/HTML/Q10.html)         |
+      tbody.innerHTML = records.map((r, idx) => `
+        <tr>
+          <td>${r.appId}</td>
+          <td>${r.serviceType}</td>
+          <td>${r.applicantName}</td>
+          <td>${r.destination}</td>
+          <td>${r.docType}</td>
+          <td>${r.status}</td>
+          <td class="no-print"><button type="button" class="secondary" onclick="deleteRow(${idx})">Remove</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function deleteRow(idx) {
+      const records = getRecords();
+      records.splice(idx, 1);
+      saveRecords(records);
+      renderLedger();
+    }
+
+    function clearAll() {
+      if (confirm("Delete all saved ledger records?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderLedger();
+      }
+    }
+
+    function exportCSV() {
+      const records = getRecords();
+      if (!records.length) return;
+      const headers = ["Case ID", "Service", "Applicant", "Destination", "Document", "Status"];
+      const rows = records.map((r) =>
+        [r.appId, r.serviceType, r.applicantName, r.destination, r.docType, r.status]
+          .map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")
+      );
+      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "attestation-ledger.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    fields.forEach((id) => {
+      document.getElementById(id).addEventListener("input", updatePreview);
+      document.getElementById(id).addEventListener("change", updatePreview);
+    });
+
+    document.getElementById("entryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {};
+      fields.forEach((id) => (entry[id] = document.getElementById(id).value.trim()));
+      const records = getRecords();
+      records.unshift(entry);
+      saveRecords(records);
+      renderLedger();
+      e.target.reset();
+      document.getElementById("appId").value = "562537";
+      updatePreview();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderLedger);
+
+    updatePreview();
+    renderLedger();
+  </script>
+</body>
+</html>
